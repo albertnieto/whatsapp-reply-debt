@@ -1,0 +1,62 @@
+# ---- Personal data: never commit any of this ----
+# wacrawl archive and any WhatsApp database, wherever it lands
+.wacrawl/
+wacrawl.db
+*.db
+*.db-journal
+*.db-wal
+*.db-shm
+*.sqlite
+*.sqlite3
+*.sqlite-journal
+*.sqlite-wal
+*.sqlite-shm
+ChatStorage.sqlite*
+ContactsV2.sqlite*
+Axolotl.sqlite*
+
+# Exports, dumps and agent working output
+local/
+exports/
+export/
+output/
+dumps/
+*.jsonl
+pending*.json
+unread*.json
+chats*.json
+messages*.json
+
+# Media copied out of WhatsApp
+media/
+Message/
+
+# ---- Secrets and local config ----
+.env
+.env.*
+!.env.example
+config.local.toml
+*.local.toml
+*.local.md
+CLAUDE.local.md
+secrets/
+credentials/
+*.pem
+*.key
+*.p12
+*.agekey
+id_rsa*
+id_ed25519*
+
+# ---- Agent local state ----
+.claude/settings.local.json
+.claude/projects/
+.codex/
+.mcp.json
+
+# ---- OS and editor noise ----
+.DS_Store
+*.log
+*.tmp
+.idea/
+.vscode/

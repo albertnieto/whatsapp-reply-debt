@@ -1,0 +1,18 @@
+# Copy to config.local.toml (gitignored) and adjust.
+# The agent reads config.local.toml if it exists; this example is inert.
+
+# Language for answers: "es", "en", or "auto" (follow the user).
+language = "auto"
+
+# Ignore chats whose last incoming message is younger than this many hours,
+# unless they have unread messages. 0 = report everything.
+min_waiting_hours = 0
+
+# Include group chats where you are mentioned or asked directly.
+include_groups_when_mentioned = true
+
+# Chat names or phone numbers to always ignore (newsletters, bots, ...).
+exclude_chats = []
+
+# IANA timezone for "waiting since" times. Empty = system timezone.
+timezone = ""
