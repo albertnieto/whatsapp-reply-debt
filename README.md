@@ -71,8 +71,8 @@ recent-chat data as JSON for the agent (or for you) to interpret.
 
 ## How the agent decides
 
-The full contract lives in [AGENTS.md](AGENTS.md) (Codex reads it natively;
-Claude Code imports it from [CLAUDE.md](CLAUDE.md)). In short:
+The full contract lives in [AGENTS.md](AGENTS.md), which both Codex and
+Claude Code read natively — no CLAUDE.md needed. In short:
 
 1. Sync, then filter locally first: one-to-one chats whose last message is
    incoming, plus chats with unread messages. No reading full histories.
