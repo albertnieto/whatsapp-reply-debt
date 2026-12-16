@@ -1,0 +1,15 @@
+[Unit]
+Description=whatsapp-reply-debt: continuous WhatsApp sync via wacli (read-only queries only)
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+# wacli sync holds the store lock and keeps the local archive current.
+# This repo only ever queries it with --read-only; nothing here sends.
+Environment=PATH=%h/.local/bin:/home/linuxbrew/.linuxbrew/bin:/usr/local/bin:/usr/bin:/bin
+ExecStart=/bin/sh -c "exec wacli sync --follow"
+Restart=on-failure
+RestartSec=30
+
+[Install]
+WantedBy=default.target

@@ -1,6 +1,8 @@
 # ---- Personal data: never commit any of this ----
-# wacrawl archive and any WhatsApp database, wherever it lands
+# wacrawl archive, wacli store (session keys + messages), and any
+# WhatsApp database, wherever it lands
 .wacrawl/
+.wacli/
 wacrawl.db
 *.db
 *.db-journal

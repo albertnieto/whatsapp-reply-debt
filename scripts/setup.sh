@@ -3,7 +3,7 @@
 set -euo pipefail
 
 if [[ "$(uname -s)" != "Darwin" ]]; then
-  echo "This repo is macOS-only: it reads WhatsApp Desktop's local database." >&2
+  echo "This script is the macOS backend (WhatsApp Desktop). On Linux/Raspberry Pi use: bash scripts/setup-pi.sh" >&2
   exit 1
 fi
 

@@ -8,7 +8,11 @@ Web) using the unofficial WhatsApp Web protocol. They can search, read and
 **send**, and whatsapp-mcp registers as an MCP server in Codex and Claude Code
 (`codex mcp add …` / `claude mcp add …`).
 
-Why not here:
+Update: wacli is now wired up as the **opt-in Raspberry Pi backend** (see
+[raspberry-pi.md](raspberry-pi.md)), because a Pi has no WhatsApp Desktop for
+wacrawl to read and an always-on node is exactly what a linked device is good
+at. It is queried read-only (`--read-only`) and pairing is a manual step. On
+macOS it stays rejected, for these reasons:
 
 - **Account risk.** WhatsApp's terms prohibit unofficial clients, and accounts
   linked to them can be temporarily or permanently banned. Read-only use is
@@ -22,9 +26,10 @@ Why not here:
 - **More moving parts.** A bridge process, a session to keep alive, and an MCP
   registration per agent — for a job a CLI already does.
 
-If you ever need sending or real-time events, that is the route, with
-read-only mode where available and manual confirmation for every send. It is
-deliberately not wired up here.
+whatsapp-mcp remains deliberately not wired up anywhere: an MCP server that
+can send, reachable by any agent session, is a bigger surface than a CLI the
+contract restricts to `--read-only` queries. If you ever need sending, add it
+knowingly, with manual confirmation for every send.
 
 ## Official WhatsApp Business Platform API
 

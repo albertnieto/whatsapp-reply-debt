@@ -1,17 +1,20 @@
 ---
 name: whatsapp-reply-debt
-description: Check who is waiting for a WhatsApp reply, read-only via wacrawl. Use when the user asks who they have not replied to, what WhatsApps are pending, or to search their WhatsApp messages. Never sends or marks anything as read.
+description: Check who is waiting for a WhatsApp reply, read-only via wacrawl (macOS) or wacli (Raspberry Pi/Linux). Use when the user asks who they have not replied to, what WhatsApps are pending, or to search their WhatsApp messages. Never sends or marks anything as read.
 ---
 
 # WhatsApp reply debt
 
 Follow the contract in the repo root `AGENTS.md`. Summary:
 
-1. If `wacrawl` is missing, offer `bash scripts/setup.sh` and run it only with
-   the user's agreement.
-2. `wacrawl sync`, then filter locally with `--json`: `unread --limit 50` and
-   `chats --limit 100`. Candidates: one-to-one chats whose last message is
-   incoming, plus chats with unread messages.
+1. Backend from `config.local.toml`, else auto (macOS → wacrawl, Linux →
+   wacli). If the tool is missing, offer the matching setup script
+   (`scripts/setup.sh` / `scripts/setup-pi.sh`) and run it only with the
+   user's agreement. Never pair wacli (`wacli auth`) yourself.
+2. wacrawl: `wacrawl sync` first. wacli: do not sync, the service owns it;
+   every query carries `--read-only`. Filter locally with `--json`
+   (unread/recent chats, or recent incoming). Candidates: one-to-one chats
+   whose last message is incoming, plus chats with unread messages.
 3. Exclude status, broadcasts, newsletters, channels and groups (unless the
    user is mentioned or asked directly, or `config.local.toml` says otherwise).
 4. For candidates only, read at most the last 5 messages and judge whether a

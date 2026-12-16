@@ -1,6 +1,11 @@
 # Copy to config.local.toml (gitignored) and adjust.
 # The agent reads config.local.toml if it exists; this example is inert.
 
+# Backend: "auto" (macOS -> wacrawl, Linux -> wacli), "wacrawl" for the
+# macOS WhatsApp Desktop archive, or "wacli" for an always-on Raspberry Pi
+# (see docs/raspberry-pi.md; unofficial linked device, read-only queries).
+backend = "auto"
+
 # Language for answers: "es", "en", or "auto" (follow the user).
 language = "auto"
 
